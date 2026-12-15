@@ -133,66 +133,193 @@ button {
   }
 }
 
-@media (min-width: 915px) {
-  /*tablet*/
-  .video-fundo {
-    overflow: hidden;
-    position: fixed;
-    top: -130vh;
-    left: 0;
-    width: 100%;
-    height: auto;
-    z-index: -1;
-    opacity: 0.5;
-  }
+/* ===== Responsividade: tablet e desktop =====
+   As regras base acima (smartphone) não foram alteradas. */
 
-  .logo {
-    top: 0;
-    left: 40vh;
-    width: 55vw;
-    height: auto;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
-
-  .split {
-    top: 5vw;
-    margin-left: 35vw;
-  }
-
-  button {
-    left: 40vw;
-    width: 100%;
-    height: 60px; /* Occupy roughly 2/3 of the height */
+  to {
+    opacity: 1;
   }
 }
 
-@media (min-width: 1200px) {
-  /*Computador*/
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Tablet em pé e tablet deitado / desktop: regras compartilhadas
+   (min-height evita afetar smartphones deitados) */
+@media (min-width: 768px) and (min-height: 500px), (min-width: 1200px) {
   .video-fundo {
-    overflow: hidden;
     position: fixed;
-    top: -150vh;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
     z-index: -1;
-    opacity: 0.5;
+    opacity: 0;
+    animation: bg-fade 2s ease-in-out forwards 1s;
   }
 
   .logo {
-    top: 0;
-    left: 40vh;
-    width: 55vw;
+    position: relative;
+    top: auto;
+    left: auto;
     height: auto;
+    justify-self: center;
+    animation: fade-in 2s ease-in-out forwards 1s;
   }
 
   .split {
-    top: 8vw;
-    margin-left: 30vw;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    margin: 0;
+    width: 100%;
+  }
+
+  h2 {
+    margin: 0 0 22px;
+    line-height: 1.25;
+    animation: fade-up 2s ease-in-out forwards 1s;
+  }
+
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .button-container a {
+    display: block;
+    width: 100%;
   }
 
   button {
-    left: 40vw;
     width: 100%;
-    height: 60px; /* Occupy roughly 2/3 of the height */
+    margin-top: 0;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+    animation: fade-up 2s ease-in-out forwards 1s;
+  }
+
+  button:hover {
+    filter: brightness(1.1);
+  }
+}
+
+/* Tablet em pé (ex.: 768x1024) */
+@media (min-width: 768px) and (max-width: 914px) and (min-height: 500px) {
+  body {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7vh 0;
+    box-sizing: border-box;
+  }
+
+  .logo {
+    width: min(58vw, 440px);
+  }
+
+  .split {
+    max-width: 400px;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  }
+
+  button {
+    height: 64px;
+    font-size: 1.4em;
+  }
+}
+
+/* Tablet deitado (ex.: 1024x768) */
+@media (min-width: 915px) and (max-width: 1199px) and (min-height: 500px) {
+  body {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    column-gap: 4vw;
+    padding: 0 6vw;
+    box-sizing: border-box;
+  }
+
+  .logo {
+    width: min(42vw, 500px, 58vh);
+  }
+
+  .split {
+    justify-self: center;
+    max-width: 380px;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  }
+
+  button {
+    height: 62px;
+    font-size: 1.35em;
+  }
+}
+
+/* Desktop (a partir de 1200px) */
+@media (min-width: 1200px) {
+  body {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    column-gap: 5vw;
+    padding: 0 7vw;
+    box-sizing: border-box;
+  }
+
+  /* Ajuste vertical do vídeo no PC:
+     altere apenas o valor "300px" abaixo para subir/descer o vídeo
+     (valor maior = vídeo mais para cima; para descer, diminua o valor) */
+  .video-fundo {
+    object-position: center calc(28% - 300px);
+  }
+
+  .logo {
+    width: min(40vw, 620px, 62vh);
+  }
+
+  .split {
+    justify-self: start;
+    max-width: 440px;
+  }
+
+  h2 {
+    margin-bottom: 28px;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    animation: fade-up 2s ease-in-out forwards 1s;
+  }
+
+  button {
+    height: 68px;
+    font-size: 1.5em;
   }
 }
